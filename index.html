@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포춘쿠키 이벤트 | 교보생명 × 트레바리</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #D4920A;
+  --gold-lt: #F5C840;
+  --cream: #FFF8E7;
+  --paper: #FEF3D0;
+  --text-dk: #2C1810;
+  --muted: rgba(255,248,231,0.42);
+}
+
+body {
+  min-height: 100vh;
+  background: #F5F0E4;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #2C1810;
+}
+
+:root {
+  --gold: #C08010;
+  --gold-lt: #E8A818;
+  --cream: #2C1810;
+  --paper: #FEF3D0;
+  --text-dk: #2C1810;
+  --muted: rgba(44,24,16,0.35);
+}
+
+.page {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── HEADER ─────────────────────────────── */
+.header { text-align: center; margin-bottom: 2.25rem; }
+
+.brand-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-bottom: 1.1rem;
+}
+.btag {
+  font-size: 11px; letter-spacing: .12em; font-weight: 500;
+  color: var(--gold); border: 1px solid rgba(192,128,16,.45);
+  padding: 4px 10px; border-radius: 2px;
+}
+.bsep { color: rgba(192,128,16,.35); font-size: 13px; }
+
+h1 {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 3rem; font-weight: 800;
+  color: #2C1810; line-height: 1.1;
+  margin-bottom: .4rem; letter-spacing: .04em;
+}
+.sub {
+  font-size: .78rem; color: var(--gold);
+  letter-spacing: .14em;
+}
+
+/* ── PRIZE PANEL ─────────────────────────── */
+.prize-panel {
+  width: 100%;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(192,128,16,.22);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2.25rem;
+}
+.panel-label {
+  font-size: .72rem; letter-spacing: .16em;
+  color: var(--gold); text-align: center; margin-bottom: .9rem;
+}
+.prize-row {
+  display: flex; align-items: center;
+  padding: .42rem 0;
+  border-bottom: 1px solid rgba(192,128,16,.12);
+  font-size: .82rem; color: #4A2C12;
+}
+.prize-row:last-child { border-bottom: none; }
+.pr { width: 44px; font-family:'Nanum Myeongjo',serif; font-weight:700; color:var(--gold-lt); font-size:.9rem; }
+.pc { width: 34px; color: var(--muted); font-size:.76rem; }
+.pw { flex: 1; }
+
+/* ── STEP 1: INPUT ───────────────────────── */
+.input-card {
+  width: 100%;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(192,128,16,.2);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+}
+.input-title {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 1.05rem; line-height: 1.85;
+  color: #3A2010; text-align: center; margin-bottom: 1.4rem;
+}
+.phone-input {
+  width: 100%; padding: .88rem 1.25rem;
+  background: #FFFBF0;
+  border: 1.5px solid rgba(192,128,16,.32);
+  border-radius: 8px; color: #2C1810;
+  font-size: 1.15rem; font-family: 'Noto Sans KR', sans-serif;
+  text-align: center; letter-spacing: .08em; outline: none;
+  transition: border-color .2s, background .2s; margin-bottom: 1rem;
+}
+.phone-input:focus {
+  border-color: var(--gold);
+  background: #FFF8E0;
+}
+.phone-input::placeholder { color: rgba(44,24,16,.28); }
+.cta-btn {
+  width: 100%; padding: .9rem;
+  background: linear-gradient(135deg, #28A028, #34C234);
+  color: #fff; border: none; border-radius: 8px;
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: .06em;
+  cursor: pointer; transition: opacity .2s, transform .15s;
+}
+.cta-btn:hover { opacity: .9; transform: translateY(-1px); }
+.cta-btn:active { transform: translateY(0); }
+.err-txt {
+  font-size: .79rem; color: #C03030;
+  text-align: center; margin-top: .55rem; min-height: 1.1rem;
+}
+
+/* ── STEP 2: COOKIE ──────────────────────── */
+#cookie-stage {
+  width: 100%; text-align: center;
+  display: none; animation: fadeUp .4s ease;
+}
+.cookie-hint {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: .98rem; color: #8A5A20;
+  margin-bottom: 1.6rem; animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* ── 쿠키 래퍼 ─────────────────────────────── */
+.cookie-wrap {
+  position: relative;
+  width: 280px; height: 280px;
+  margin: 0 auto 1.8rem;
+  cursor: pointer;
+  user-select: none;
+  animation: float 3.5s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* 바닥 그림자 */
+.cookie-wrap::after {
+  content: '';
+  position: absolute; bottom: -12px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 16px;
+  background: radial-gradient(ellipse, rgba(120,72,8,.20) 0%, transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── SVG 두 반쪽 공통 ──────────────────────── */
+.c-half {
+  position: absolute; left: 0;
+  overflow: visible;
+  transition: transform .72s cubic-bezier(.22, 1.42, .44, 1);
+  z-index: 2;
+}
+.c-top {
+  top: 0; width: 280px; height: 162px;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 6px 18px rgba(110,62,8,.24));
+}
+.c-bot {
+  bottom: 0; width: 280px; height: 120px;
+  transform-origin: center top;
+  filter: drop-shadow(0 4px 14px rgba(90,50,6,.18));
+}
+
+/* ── 깨짐 상태 ──────────────────────────────── */
+.cookie-wrap.cracked { animation: none; }
+.cookie-wrap.cracked .c-top {
+  transform: rotate(-46deg) translate(-18px, -14px);
+}
+.cookie-wrap.cracked .c-bot {
+  transform: rotate( 46deg) translate( 18px,  14px);
+}
+
+/* ── 흔들기 ─────────────────────────────────── */
+@keyframes shake {
+  0%    { transform: rotate(0deg) translateY(0); }
+  14%   { transform: rotate(-6deg) scale(1.04) translateY(-5px); }
+  28%   { transform: rotate( 6deg) scale(1.04) translateY(-2px); }
+  44%   { transform: rotate(-4deg) translateY(-4px); }
+  60%   { transform: rotate( 3deg) translateY(-1px); }
+  78%   { transform: rotate(-1.5deg); }
+  100%  { transform: rotate(0deg) translateY(0); }
+}
+.cookie-wrap.shaking { animation: shake .54s ease; }
+
+/* ── 메시지 종이 슬립 ────────────────────────
+   평소: 쿠키 이미지 뒤(z-index:1)에 숨어있음.
+   fold 위치(수직 50%, 수평 중앙~우)에서 대기.
+   transform으로 아래로 밀어 이미지 뒤에 감춤.
+   클릭 후(.pulled): 위로 슬라이드 + 살짝 왼쪽 회전으로 튀어나옴.
+──────────────────────────────────────────── */
+.slip-wrap {
+  position: absolute;
+  /* fold 중앙-우에 앵커: 이미지 height의 약 52% 지점 */
+  bottom: 42%;
+  left: 50%;
+  transform-origin: bottom center;
+  z-index: 1;          /* 쿠키 SVG(z:2) 뒤 */
+
+  /* 초기: 아래로 내려서 이미지 뒤에 완전히 숨김 */
+  transform: translateX(-42%) translateY(88px) rotate(4deg);
+  opacity: 0;          /* 처음엔 투명 — 슬라이드 인 시작 전 */
+  transition:
+    transform 0.68s cubic-bezier(0.18, 1.4, 0.42, 1),
+    opacity   0.18s ease;
+}
+
+/* ① 쿠키가 보인 직후: 종이 끝이 살짝 보이도록 */
+.slip-wrap.peeking {
+  transform: translateX(-42%) translateY(20px) rotate(3deg);
+  opacity: 1;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1.3, 0.42, 1),
+    opacity   0.20s ease;
+}
+
+/* ② 클릭 → 완전히 튀어나옴 */
+.slip-wrap.pulled {
+  transform: translateX(-48%) translateY(-68px) rotate(-6deg);
+  opacity: 1;
+  z-index: 4;          /* 쿠키 이미지 위로 올라옴 */
+  transition:
+    transform 0.70s cubic-bezier(0.16, 1.5, 0.40, 1),
+    opacity   0.15s ease,
+    z-index   0s linear 0s;
+}
+
+/* 종이 SVG 크기 */
+.slip-svg {
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(60,30,5,.26))
+          drop-shadow(0 1px 3px rgba(60,30,5,.16));
+}
+
+/* ── STEP 3: RESULT ──────────────────────── */
+#result-stage { width: 100%; display: none; animation: fadeUp .5s ease; }
+
+.result-card {
+  background: var(--paper); border-radius: 16px;
+  padding: 2.5rem 2rem; text-align: center;
+  color: var(--text-dk); position: relative; overflow: hidden;
+}
+.result-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #C08010, #F5C840, #C08010);
+}
+
+.r-icon { font-size: 3.5rem; margin-bottom: .7rem; line-height: 1; }
+.r-title {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 1.5rem; font-weight: 800; margin-bottom: .45rem;
+}
+.r-prize {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 1.85rem; font-weight: 800;
+  color: #B07010; margin-bottom: .9rem;
+}
+.r-desc { font-size: .83rem; color: #7A5030; line-height: 1.75; margin-bottom: .9rem; }
+
+.book-block {
+  border-left: 3px solid var(--gold);
+  background: rgba(212,146,10,.06);
+  padding: .9rem 1.15rem;
+  border-radius: 0 8px 8px 0;
+  text-align: left; margin: 1rem 0 .5rem;
+}
+.book-q {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 1.02rem; line-height: 1.8;
+  color: var(--text-dk); font-style: italic;
+}
+.book-src { font-size: .76rem; color: #9A6840; text-align: right; margin-top: .45rem; }
+
+.notice {
+  margin-top: 1.2rem; background: rgba(44,26,14,.07);
+  border-radius: 8px; padding: .8rem 1rem;
+  font-size: .76rem; color: #7A5030; line-height: 1.8;
+}
+.notice strong { color: #5A3010; }
+
+/* ── FOOTER ──────────────────────────────── */
+.footer {
+  width: 100%; text-align: center;
+  margin-top: 2.25rem; font-size: .71rem;
+  color: rgba(44,24,16,.38); line-height: 1.9;
+}
+
+/* ── CONFETTI ─────────────────────────────── */
+#confetti { position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden; }
+.cp {
+  position: absolute; border-radius: 2px;
+  animation: cf linear forwards;
+}
+@keyframes cf {
+  from { transform:translateY(-20px) rotate(0); opacity:1 }
+  to   { transform:translateY(110vh) rotate(720deg); opacity:0 }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px) }
+  to   { opacity:1; transform:translateY(0) }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand-row">
+      <span class="btag">교보생명</span>
+      <span class="bsep">×</span>
+      <span class="btag">트레바리</span>
+    </div>
+    <h1>포춘쿠키</h1>
+    <p class="sub">교보생명 앱 가입 기념 이벤트</p>
+  </header>
+
+  <!-- PRIZE PANEL -->
+  <div class="prize-panel">
+    <p class="panel-label">당첨 구조</p>
+    <div class="prize-row"><span class="pr">🏆 1등</span><span class="pc">1명</span><span class="pw">트레바리 포인트 300,000P</span></div>
+    <div class="prize-row"><span class="pr">🥈 2등</span><span class="pc">2명</span><span class="pw">트레바리 포인트 200,000P</span></div>
+    <div class="prize-row"><span class="pr">🥉 3등</span><span class="pc">5명</span><span class="pw">트레바리 포인트 100,000P</span></div>
+    <div class="prize-row"><span class="pr">📚 4등</span><span class="pc">10명</span><span class="pw">교보문고 상품권 30,000원</span></div>
+  </div>
+
+  <!-- STEP 1: PHONE INPUT -->
+  <div id="input-stage" style="width:100%">
+    <div class="input-card">
+      <p class="input-title">교보생명 앱 가입에 사용한<br>휴대폰 번호를 입력해주세요</p>
+      <input
+        type="tel" id="phone-input" class="phone-input"
+        placeholder="010-0000-0000" maxlength="13"
+        oninput="fmtPhone(this)"
+        onkeydown="if(event.key==='Enter') submit()"
+      />
+      <button class="cta-btn" onclick="submit()">
+        <svg width="24" height="22" viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:8px;margin-bottom:2px">
+          <defs>
+            <radialGradient id="bi1" cx="9" cy="5" r="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#F2DFA0"/>
+              <stop offset="30%"  stop-color="#DDB858"/>
+              <stop offset="70%"  stop-color="#B08830"/>
+              <stop offset="100%" stop-color="#7A5010"/>
+            </radialGradient>
+            <radialGradient id="bi2" cx="12" cy="16" r="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#D0A040"/>
+              <stop offset="50%"  stop-color="#A07020"/>
+              <stop offset="100%" stop-color="#5A3808"/>
+            </radialGradient>
+          </defs>
+          <!-- Top dome -->
+          <path d="M 1.5,11 C 1,5.5 4.2,1 12,1 C 19.8,1 23,5.5 22.5,11 C 19.2,10.2 15.6,9.8 12,9.8 C 8.4,9.8 4.8,10.2 1.5,11 Z" fill="url(#bi1)"/>
+          <!-- Bottom body -->
+          <path d="M 1.5,11 C 4.8,11.8 8.4,12.2 12,12.2 C 15.6,12.2 19.2,11.8 22.5,11 C 23,16.5 19.8,21 12,21 C 4.2,21 1,16.5 1.5,11 Z" fill="url(#bi2)"/>
+          <!-- Fold crease shadow -->
+          <path d="M 1.5,11 C 4.8,10.2 8.4,9.8 12,9.8 C 15.6,9.8 19.2,10.2 22.5,11" stroke="rgba(45,12,1,0.85)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+          <!-- Center fold crease on lower body -->
+          <path d="M 3.5,14.5 C 6.5,16.2 9.4,17 12,17 C 14.6,17 17.5,16.2 20.5,14.5" stroke="rgba(30,8,1,0.40)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Paper slip -->
+          <rect x="18" y="10" width="5" height="3.5" rx="0.6" fill="#FDFBF2" stroke="rgba(180,140,60,0.40)" stroke-width="0.5"/>
+        </svg>포춘쿠키 열기
+      </button>
+      <p class="err-txt" id="err-msg"></p>
+    </div>
+  </div>
+
+  <!-- STEP 2: FORTUNE COOKIE -->
+  <div id="cookie-stage">
+    <p class="cookie-hint">쿠키를 클릭해서 열어보세요!</p>
+    <div class="cookie-wrap" id="cookie" onclick="crack()">
+
+      <!--
+        메시지 종이: z-index:1 → 쿠키 이미지(z:2) 뒤에 대기
+        .peeking  → 살짝 노출
+        .pulled   → 완전히 튀어나옴 (z:4로 이미지 위)
+      -->
+      <div class="slip-wrap" id="slip-wrap">
+        <svg class="slip-svg" viewBox="0 0 130 56" width="130" height="56"
+             xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- 종이 면 그라디언트: 약간 크림빛 흰색 -->
+            <linearGradient id="pgY" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#F5EDD6"/>
+            </linearGradient>
+            <!-- 왼쪽 끝 접힌 그림자 (fold 안에 들어간 부분) -->
+            <linearGradient id="pgX" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="rgba(120,75,18,.26)"/>
+              <stop offset="28%"  stop-color="rgba(120,75,18,.06)"/>
+              <stop offset="100%" stop-color="rgba(120,75,18,0)"/>
+            </linearGradient>
+            <!-- 상단 모서리 살짝 말린 그림자 -->
+            <linearGradient id="pgC" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="rgba(80,50,12,.10)"/>
+              <stop offset="40%"  stop-color="rgba(80,50,12,0)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 종이 본체 -->
+          <rect x="0" y="0" width="128" height="54" rx="3" fill="url(#pgY)"/>
+          <!-- 접힘 그림자 (왼쪽) -->
+          <rect x="0" y="0" width="128" height="54" rx="3" fill="url(#pgX)"/>
+          <!-- 상단 코너 그림자 -->
+          <rect x="0" y="0" width="128" height="54" rx="3" fill="url(#pgC)"/>
+          <!-- 종이 외곽선 -->
+          <rect x="0.5" y="0.5" width="127" height="53" rx="2.8"
+                fill="none" stroke="rgba(170,135,70,.22)" stroke-width="1"/>
+
+          <!-- 인쇄 텍스트 줄: 사진처럼 3~4줄, 굵기와 길이 변화 -->
+          <!-- 줄 1 (가장 위, 긴 줄) -->
+          <line x1="16" y1="14" x2="112" y2="14"
+                stroke="rgba(55,40,22,.48)" stroke-width="2" stroke-linecap="round"/>
+          <!-- 줄 2 -->
+          <line x1="16" y1="24" x2="104" y2="24"
+                stroke="rgba(55,40,22,.38)" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- 줄 3 -->
+          <line x1="16" y1="34" x2="108" y2="34"
+                stroke="rgba(55,40,22,.36)" stroke-width="1.7" stroke-linecap="round"/>
+          <!-- 줄 4 (짧게) -->
+          <line x1="16" y1="44" x2="80" y2="44"
+                stroke="rgba(55,40,22,.30)" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- 왼쪽 끝 접힌 부분 어두운 구분선 -->
+          <line x1="14" y1="2" x2="14" y2="52"
+                stroke="rgba(140,95,30,.20)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!--══════════════════════════════════════════════════════════
+        TOP HALF — 돔
+        빛: 좌상 → 크림 하이라이트, 우하 → amber-갈색
+        fold 하단: 선명한 shadow line + catchlight
+      ══════════════════════════════════════════════════════════-->
+      <svg class="c-half c-top" viewBox="0 0 280 162" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- 베이스: 좌상 크림(#F6E9B0) → 중앙 골든탠 → 우하 amber-갈색 -->
+          <radialGradient id="tG" cx="88" cy="50" r="205" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#F6E9B0"/>
+            <stop offset="14%"  stop-color="#E8C85A"/>
+            <stop offset="32%"  stop-color="#D4A028"/>
+            <stop offset="56%"  stop-color="#B07818"/>
+            <stop offset="78%"  stop-color="#884E0A"/>
+            <stop offset="100%" stop-color="#5A2E06"/>
+          </radialGradient>
+          <!-- 1차 스페큘러: 좌상 tight 하이라이트 -->
+          <radialGradient id="tS1" cx="80" cy="38" r="65" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(255,255,232,0.90)"/>
+            <stop offset="32%"  stop-color="rgba(255,252,210,0.50)"/>
+            <stop offset="68%"  stop-color="rgba(255,246,185,0.15)"/>
+            <stop offset="100%" stop-color="rgba(255,240,168,0)"/>
+          </radialGradient>
+          <!-- 2차 스페큘러: 넓은 소프트 쉰 -->
+          <radialGradient id="tS2" cx="112" cy="65" r="118" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(255,245,188,0.30)"/>
+            <stop offset="60%"  stop-color="rgba(255,238,168,0.08)"/>
+            <stop offset="100%" stop-color="rgba(255,232,155,0)"/>
+          </radialGradient>
+          <!-- 우측 wrap-around 암부 -->
+          <radialGradient id="tDR" cx="278" cy="82" r="158" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(32,8,1,0.62)"/>
+            <stop offset="45%"  stop-color="rgba(32,8,1,0.20)"/>
+            <stop offset="100%" stop-color="rgba(32,8,1,0)"/>
+          </radialGradient>
+          <!-- 좌측 미세 암부 -->
+          <radialGradient id="tDL" cx="2" cy="82" r="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(28,6,1,0.35)"/>
+            <stop offset="100%" stop-color="rgba(28,6,1,0)"/>
+          </radialGradient>
+          <!-- fold 하단 암부 -->
+          <linearGradient id="tFS" x1="0" y1="0.52" x2="0" y2="1">
+            <stop offset="0%"   stop-color="rgba(0,0,0,0)"/>
+            <stop offset="62%"  stop-color="rgba(30,8,1,0.18)"/>
+            <stop offset="100%" stop-color="rgba(45,12,2,0.60)"/>
+          </linearGradient>
+          <!-- 정상부 AO -->
+          <radialGradient id="tAO" cx="140" cy="4" r="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(16,4,1,0.20)"/>
+            <stop offset="100%" stop-color="rgba(16,4,1,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!--
+          돔 실루엣 (사진 비율 기반):
+            fold 좌: (14,154) — 좌 곡선 → 정점(140,10) → 우 곡선 → fold 우: (266,154)
+            fold 내곡선: (266,154)→(224,142)→(140,138)→(56,142)→(14,154)
+        -->
+        <path id="tP"
+          d="M 14,154
+             C 4,104  16,44  140,10
+             C 264,44 276,104 266,154
+             C 224,142 182,138 140,138
+             C 98,138  56,142  14,154 Z"/>
+
+        <use href="#tP" fill="url(#tG)"/>
+        <use href="#tP" fill="url(#tS2)"/>
+        <use href="#tP" fill="url(#tS1)"/>
+        <use href="#tP" fill="url(#tDR)"/>
+        <use href="#tP" fill="url(#tDL)"/>
+        <use href="#tP" fill="url(#tFS)"/>
+        <use href="#tP" fill="url(#tAO)"/>
+
+        <!-- fold 경계 catchlight (얇은 골드 선) -->
+        <path d="M 20,150 C 58,140 98,136 140,136 C 182,136 222,140 260,150"
+              stroke="rgba(218,165,48,0.46)" stroke-width="1.8"
+              fill="none" stroke-linecap="round"/>
+        <!-- fold 경계 주 shadow line -->
+        <path d="M 14,154 C 56,142 98,138 140,138 C 182,138 224,142 266,154"
+              stroke="rgba(40,10,1,0.88)" stroke-width="5"
+              fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <!--══════════════════════════════════════════════════════════
+        BOTTOM HALF — 날개 + fold crease
+        돔 cast shadow(상단) + 깊은 U자형 concave 홈
+      ══════════════════════════════════════════════════════════-->
+      <svg class="c-half c-bot" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- 베이스: 돔보다 전체적으로 약간 어둡고, 위쪽 중앙이 가장 밝음 -->
+          <radialGradient id="bG" cx="140" cy="18" r="195" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#DCA830"/>
+            <stop offset="22%"  stop-color="#C08818"/>
+            <stop offset="48%"  stop-color="#98620E"/>
+            <stop offset="74%"  stop-color="#6E3E08"/>
+            <stop offset="100%" stop-color="#4A2604"/>
+          </radialGradient>
+          <!-- 소프트 스페큘러(좌상) -->
+          <radialGradient id="bS" cx="100" cy="12" r="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(255,238,162,0.38)"/>
+            <stop offset="55%"  stop-color="rgba(255,230,145,0.10)"/>
+            <stop offset="100%" stop-color="rgba(255,224,132,0)"/>
+          </radialGradient>
+          <!-- 돔 cast shadow (fold 바로 아래) -->
+          <linearGradient id="bCS" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="rgba(25,6,1,0.65)"/>
+            <stop offset="20%"  stop-color="rgba(25,6,1,0.12)"/>
+            <stop offset="36%"  stop-color="rgba(25,6,1,0)"/>
+          </linearGradient>
+          <!-- 하단·측면 비네트 -->
+          <radialGradient id="bV" cx="140" cy="60" r="155" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(0,0,0,0)"/>
+            <stop offset="56%"  stop-color="rgba(0,0,0,0)"/>
+            <stop offset="100%" stop-color="rgba(18,4,1,0.54)"/>
+          </radialGradient>
+          <!-- fold crease 광역 암부 -->
+          <radialGradient id="bCZ" cx="140" cy="52" r="122" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="rgba(8,1,0,0.44)"/>
+            <stop offset="36%"  stop-color="rgba(8,1,0,0.16)"/>
+            <stop offset="100%" stop-color="rgba(8,1,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!--
+          하단 실루엣:
+            fold 상단: (14,4) concave → (140,16) → (266,4)
+            우 날개: (266,4)→(277,46)→(265,96)→(220,114)→(184,118)→(140,118)
+            좌 날개: (140,118)→(96,118)→(60,114)→(15,96)→(3,46)→(14,4)
+        -->
+        <path id="bP"
+          d="M 14,4
+             C 58,15  98,18  140,18
+             C 182,18 222,15 266,4
+             C 277,46 265,96 220,114
+             C 196,120 168,118 140,118
+             C 112,118 84,120 60,114
+             C 15,96  3,46   14,4 Z"/>
+
+        <use href="#bP" fill="url(#bG)"/>
+        <use href="#bP" fill="url(#bS)"/>
+        <use href="#bP" fill="url(#bCS)"/>
+        <use href="#bP" fill="url(#bV)"/>
+
+        <!-- fold 상단 join: catchlight + shadow -->
+        <path d="M 18,5 C 60,16 100,19 140,19 C 180,19 220,16 262,5"
+              stroke="rgba(218,162,46,0.26)" stroke-width="1.6"
+              fill="none" stroke-linecap="round"/>
+        <path d="M 14,4 C 58,15 98,18 140,18 C 182,18 222,15 266,4"
+              stroke="rgba(36,8,1,0.82)" stroke-width="4.8"
+              fill="none" stroke-linecap="round"/>
+
+        <!--══ FOLD CREASE ══
+             5겹 레이어로 깊이감 표현.
+             캐치라이트(능선 위 밝은 선) → 광역 확산 → 주 그림자 → 핵심 → 최심부 -->
+        <!-- 캐치라이트 2 (최상위 밝은 선) -->
+        <path d="M 34,18 C 76,42 112,51 140,51 C 168,51 204,42 246,18"
+              stroke="rgba(245,205,75,0.22)" stroke-width="1.5"
+              fill="none" stroke-linecap="round"/>
+        <!-- 캐치라이트 1 (능선 반사) -->
+        <path d="M 30,23 C 74,47 110,56 140,56 C 170,56 206,47 250,23"
+              stroke="rgba(228,172,52,0.40)" stroke-width="2.8"
+              fill="none" stroke-linecap="round"/>
+        <!-- 광역 확산 암부 -->
+        <path d="M 24,28 C 70,55 108,64 140,64 C 172,64 210,55 256,28"
+              stroke="rgba(12,2,0,0.18)" stroke-width="26"
+              fill="none" stroke-linecap="round"/>
+        <!-- 주 그림자 밴드 -->
+        <path d="M 30,31 C 74,57 110,66 140,66 C 170,66 206,57 250,31"
+              stroke="rgba(9,1,0,0.50)" stroke-width="14"
+              fill="none" stroke-linecap="round"/>
+        <!-- 핵심 그림자 -->
+        <path d="M 38,36 C 80,60 114,68 140,68 C 166,68 200,60 242,36"
+              stroke="rgba(6,1,0,0.50)" stroke-width="8"
+              fill="none" stroke-linecap="round"/>
+        <!-- 최심부 -->
+        <path d="M 52,42 C 88,62 118,70 140,70 C 162,70 192,62 228,42"
+              stroke="rgba(3,0,0,0.54)" stroke-width="4.5"
+              fill="none" stroke-linecap="round"/>
+        <!-- 코어 -->
+        <path d="M 68,47 C 98,64 124,72 140,72 C 156,72 182,64 212,47"
+              stroke="rgba(2,0,0,0.38)" stroke-width="2.5"
+              fill="none" stroke-linecap="round"/>
+
+        <!-- crease 광역 암부 오버레이 -->
+        <use href="#bP" fill="url(#bCZ)"/>
+      </svg>
+
+    </div>
+  </div>
+
+  <!-- STEP 3: RESULT -->
+  <div id="result-stage"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    본 이벤트는 교보생명 앱을 신규 가입한 트레바리 회원 대상입니다.<br>
+    당첨 리워드는 <strong style="color:#C08010">2026년 5월 1일</strong>까지 지급됩니다. · 1인 1회 참여 가능
+  </footer>
+
+</div>
+
+<div id="confetti"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const TOTAL = 5000;
+
+const PRIZES = {
+  first:  { max:1,  lbl:'1등', prize:'트레바리 포인트 300,000P', ico:'🏆', col:'#B83020' },
+  second: { max:2,  lbl:'2등', prize:'트레바리 포인트 200,000P', ico:'🥈', col:'#607080' },
+  third:  { max:5,  lbl:'3등', prize:'트레바리 포인트 100,000P', ico:'🥉', col:'#A06428' },
+  fourth: { max:10, lbl:'4등', prize:'교보문고 상품권 30,000원',  ico:'📚', col:'#3A6828' },
+};
+
+const QUOTES = [
+  { q:'책은 우리가 아직 꿈꾸지 못한 꿈을 꾸게 한다.',          s:'호르헤 루이스 보르헤스' },
+  { q:'읽는다는 것은 타인의 눈으로 세상을 보는 것이다.',         s:'헤르만 헤세' },
+  { q:'독서는 완성된 사람을 만든다.',                           s:'프랜시스 베이컨' },
+  { q:'한 권의 책이 한 사람의 운명을 바꿀 수 있다.',            s:'막심 고리키' },
+  { q:'당신이 읽은 책들이 곧 당신이다.',                        s:'랄프 왈도 에머슨' },
+  { q:'좋은 책은 천 명의 친구보다 낫다.',                       s:'' },
+  { q:'오늘 읽은 한 페이지가 내일의 나를 만든다.',              s:'' },
+  { q:'책을 읽는다는 것은 과거와 미래의 경계를 허무는 일이다.',  s:'' },
+  { q:'마음이 무거울 때, 책장을 펼쳐라.',                       s:'' },
+  { q:'사람은 책을 만들고, 책은 사람을 만든다.',                 s:'' },
+  { q:'새로운 책을 펼칠 때마다 새로운 세계가 열린다.',           s:'' },
+  { q:'독서는 나를 다른 사람의 삶 속으로 데려간다.',             s:'' },
+  { q:'모든 독서는 자기 자신을 발견하는 여행이다.',              s:'' },
+  { q:'글자들이 모여 세계가 된다.',                             s:'' },
+  { q:'좋은 책은 나쁜 날을 좋은 날로 바꾼다.',                  s:'' },
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let result = null;
+let busy   = false;
+
+// ── PHONE UTILS ───────────────────────────────────────────
+function fmtPhone(el) {
+  let v = el.value.replace(/\D/g,'');
+  if (v.length > 7) v = v.slice(0,3)+'-'+v.slice(3,7)+'-'+v.slice(7,11);
+  else if (v.length > 3) v = v.slice(0,3)+'-'+v.slice(3);
+  el.value = v;
+}
+const norm = p => p.replace(/\D/g,'');
+const valid = p => /^01[0-9]{8,9}$/.test(norm(p));
+
+// ── PRIZE STORAGE ─────────────────────────────────────────
+function loadPrizes() {
+  try {
+    const raw = localStorage.getItem('fc_prizes');
+    return raw ? JSON.parse(raw) : { first:1, second:2, third:5, fourth:10 };
+  } catch(e) { return { first:1, second:2, third:5, fourth:10 }; }
+}
+function savePrizes(p) {
+  try { localStorage.setItem('fc_prizes', JSON.stringify(p)); } catch(e){}
+}
+
+// ── PRIZE DRAW ────────────────────────────────────────────
+function drawPrize(prizes) {
+  const r = Math.random() * TOTAL;
+  if (r < 1  && prizes.first  > 0) return 'first';
+  if (r < 3  && prizes.second > 0) return 'second';
+  if (r < 8  && prizes.third  > 0) return 'third';
+  if (r < 18 && prizes.fourth > 0) return 'fourth';
+  return 'none';
+}
+
+// ── SUBMIT ────────────────────────────────────────────────
+function submit() {
+  if (busy) return;
+  const el     = document.getElementById('phone-input');
+  const errEl  = document.getElementById('err-msg');
+  const phone  = el.value.trim();
+  errEl.textContent = '';
+
+  if (!valid(phone)) {
+    errEl.textContent = '올바른 휴대폰 번호를 입력해주세요. (예: 010-1234-5678)';
+    return;
+  }
+
+  const key = 'fc_p_' + norm(phone);
+
+  // duplicate check
+  if (localStorage.getItem(key)) {
+    errEl.textContent = '이미 이벤트에 참여한 번호입니다.';
+    return;
+  }
+
+  busy = true;
+
+  const prizes = loadPrizes();
+  result = drawPrize(prizes);
+
+  if (result !== 'none') {
+    prizes[result]--;
+    savePrizes(prizes);
+  }
+  try { localStorage.setItem(key, result); } catch(e){}
+
+  // 쿠키 스테이지 표시 + slip peeking 초기화
+  document.getElementById('input-stage').style.display  = 'none';
+  document.getElementById('cookie-stage').style.display = 'block';
+
+  // 잠깐 후 종이 끝 살짝 보이기
+  setTimeout(() => {
+    const sl = document.getElementById('slip-wrap');
+    if (sl) sl.classList.add('peeking');
+  }, 600);
+}
+
+// ── CRACK ─────────────────────────────────────────────────
+function crack() {
+  const el   = document.getElementById('cookie');
+  const slip = document.getElementById('slip-wrap');
+  if (el.classList.contains('cracked') || el.classList.contains('shaking')) return;
+
+  // 1단계: 쿠키 흔들기
+  el.classList.add('shaking');
+
+  setTimeout(() => {
+    el.classList.remove('shaking');
+    el.classList.add('cracked');
+
+    // 2단계: 종이 살짝 보이기 (쿠키 뒤에서 peek)
+    slip.classList.add('peeking');
+
+    // 3단계: 180ms 후 종이가 완전히 튀어나옴
+    setTimeout(() => {
+      slip.classList.remove('peeking');
+      slip.classList.add('pulled');
+
+      // 4단계: 종이 보여준 뒤 결과 화면으로 전환
+      setTimeout(() => {
+        document.getElementById('cookie-stage').style.display = 'none';
+        showResult();
+      }, 1000);
+    }, 180);
+
+  }, 520);
+}
+
+// ── SHOW RESULT ───────────────────────────────────────────
+function showResult() {
+  const el = document.getElementById('result-stage');
+  el.style.display = 'block';
+
+  if (result !== 'none') {
+    const p = PRIZES[result];
+    el.innerHTML = `
+      <div class="result-card">
+        <div class="r-icon">${p.ico}</div>
+        <div class="r-title" style="color:${p.col}">축하합니다!</div>
+        <div class="r-prize">${p.prize}</div>
+        <p class="r-desc"><strong>${p.lbl}</strong>에 당첨되셨습니다!<br>리워드는 트레바리 앱 계정으로 지급됩니다.</p>
+        <div class="notice">
+          📅 리워드 지급 기한: <strong>2026년 5월 1일</strong><br>
+          교보문고 상품권은 가입 시 등록된 휴대폰 번호로 발송됩니다.<br>
+          문의: 트레바리 고객센터
+        </div>
+      </div>`;
+    confetti();
+  } else {
+    const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    el.innerHTML = `
+      <div class="result-card">
+        <div class="r-icon">📖</div>
+        <div class="r-title" style="color:#4A2C12">아쉽게도 꽝이에요</div>
+        <p class="r-desc">이번엔 당첨이 되지 않으셨어요.<br>대신, 오늘의 책 문구를 전해드려요.</p>
+        <div class="book-block">
+          <p class="book-q">"${q.q}"</p>
+          ${q.s ? `<p class="book-src">— ${q.s}</p>` : ''}
+        </div>
+        <div class="notice">
+          🎁 교보생명 앱 가입 축하 포인트 <strong>5,000P</strong>는<br>
+          트레바리 앱에서 별도로 지급됩니다.<br>
+          📅 포인트 지급 기한: <strong>2026년 5월 1일</strong>
+        </div>
+      </div>`;
+  }
+}
+
+// ── CONFETTI ──────────────────────────────────────────────
+function confetti() {
+  const colors = ['#F5C840','#D4920A','#E07878','#78B8E0','#8ED870','#FFF8E7','#E8A8D8'];
+  const wrap = document.getElementById('confetti');
+  for (let i = 0; i < 100; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'cp';
+      const s = 5 + Math.random() * 8;
+      el.style.cssText = `left:${Math.random()*100}%;top:-12px;width:${s}px;height:${s}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*2.4}s;animation-delay:${i*16}ms`;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }, 0);
+  }
+}
+</script>
+</body>
+</html>
